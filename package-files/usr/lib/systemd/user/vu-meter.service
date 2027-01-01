@@ -1,6 +1,9 @@
 [Unit]
 Description=HiFiBerry VU Meter Service
 After=pipewire.service
+# The package enables this unit for every user. PipeWire does not run for
+# root, and a second instance would take the port from the real one.
+ConditionUser=!root
 
 [Service]
 Type=simple

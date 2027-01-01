@@ -2,7 +2,9 @@
 # Include this in the main nginx server block
 
 location /api/vu-meter/ {
-    proxy_pass http://localhost:2717/;
+    # An address, not "localhost": nginx looks up names when it starts, and
+    # fails if the network has no IPv4 address yet.
+    proxy_pass http://127.0.0.1:2717/;
 
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;

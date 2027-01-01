@@ -1,3 +1,15 @@
+hifiberry-vu-meter (0.1.6) stable; urgency=medium
+
+  * Do not start vu-meter for root. A root login started a second instance,
+    which could take the port from the real one.
+  * The web interface no longer stays down when it starts before the network
+    has an IPv4 address: nginx could not look up "localhost" then.
+  * Link with lld and check the program for places that can crash on a
+    Raspberry Pi 3 and Zero 2 W (Cortex-A53 erratum 843419). No released
+    version is known to have one, but GNU ld does not avoid them reliably.
+
+ -- HiFiBerry <support@hifiberry.com>  Fri, 01 Jan 2027 13:38:00 +0100
+
 hifiberry-vu-meter (0.1.5) stable; urgency=medium
 
   * Restart vu-meter on upgrade, and stop it on removal. It runs as a

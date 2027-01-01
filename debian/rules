@@ -7,6 +7,10 @@ export CARGO_BUILD_JOBS = 1
 export CARGO_INCREMENTAL = 0
 export RUST_BACKTRACE = 0
 
+# The processor of the Raspberry Pi 3 and Zero 2 W needs a fix by the linker,
+# and GNU ld misses some of the places, see packaging/check-a53.
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS = -C link-arg=-fuse-ld=lld -C link-arg=-Wl,--fix-cortex-a53-843419
+
 %:
 	dh $@
 
@@ -36,6 +40,9 @@ override_dh_auto_build:
 	export HOME="$(CURDIR)/build_workspace/home" && \
 	export PATH="$(CARGO_HOME)/bin:$$PATH" && \
 	cargo build --release --jobs 1
+	objdump -d target/release/vu-meter-service > target/vu-meter-service.dis
+	packaging/check-a53 < target/vu-meter-service.dis
+	rm target/vu-meter-service.dis
 	rm -rf $(CURDIR)/build_workspace
 
 override_dh_auto_install:

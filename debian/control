@@ -6,6 +6,7 @@ Build-Depends: debhelper-compat (= 13),
                curl,
                ca-certificates,
                pkgconf,
+               lld,
                libclang-dev,
                libpipewire-0.3-dev
 Standards-Version: 4.6.0
